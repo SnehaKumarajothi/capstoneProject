@@ -1,0 +1,44 @@
+<div class="header1">
+  <button appGoBackDirective class="back-btn">←</button>
+  <h1>Account Profile</h1>
+</div>
+
+<div class="icon-circle"></div>
+
+<div class="profile-container" *ngIf="accountStore.getAccount(); else noAccount">
+  <div class="details-section">
+    <div class="detail-row">
+      <span class="detail-label">Account Number</span>
+      <span class="detail-value">{{ accountStore.getAccount()!.id || 'N/A' }}</span>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Account Holder Name</span>
+      <span class="detail-value">{{ accountStore.getAccount()!.holderName || 'N/A' }}</span>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Balance</span>
+      <span class="detail-value">₹ {{ (accountStore.getAccount()!.balance || 0) | number:'1.2-2' }}</span>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Status</span>
+      <span class="detail-value" [ngClass]="'status-' + (accountStore.getAccount()!.status || 'unknown')">{{
+        accountStore.getAccount()!.status || 'N/A' }}</span>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Version</span>
+      <span class="detail-value">{{ accountStore.getAccount()!.version || '-' }}</span>
+    </div>
+  </div>
+</div>
+
+<ng-template #noAccount>
+  <div class="no-account-message">
+    <p>No account information available.</p>
+  </div>
+</ng-template>
+
+<app-footer></app-footer>

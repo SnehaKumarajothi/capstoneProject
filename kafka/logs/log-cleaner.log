@@ -1,0 +1,2 @@
+[2026-06-21 17:34:09,089] INFO Starting the log cleaner (org.apache.kafka.storage.internals.log.LogCleaner)
+[2026-06-21 17:34:09,123] INFO [kafka-log-cleaner-thread-0]: Starting (org.apache.kafka.storage.internals.log.LogCleaner$CleanerThread)

@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: capstone-api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:4200"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+      locator:
+        enabled: false
+      routes:
+        - id: CAPSTONE-DUMMY-APP
+          uri: http://localhost:8083
+          predicates:
+            - Path=/moneyTransfer/**
+          filters:
+            - StripPrefix=0
+        - id: capstoneProject
+          uri: http://localhost:8090
+          predicates:
+            - Path=/transfer/**
+          filters:
+            - StripPrefix=0
+        - id: capstoneProject
+          uri: http://localhost:8090
+          predicates:
+            - Path=/chat/**
+          filters:
+            - StripPrefix=0
+    netflix:
+      discovery:
+        enabled: true
+
+server:
+  port: 8000
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+logging:
+  level:
+    root: INFO
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.cloud.gateway.handler.RoutePredicateHandlerMapping: DEBUG
+    org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator: DEBUG
